@@ -1,0 +1,59 @@
+<div class="admin">
+  <a routerLink="/host">← Panel host</a>
+  <h1>Gestión de preguntas</h1>
+
+  <section class="card form-card">
+    <h2>Nueva pregunta</h2>
+    <div class="grid">
+      <label>Categoría
+        <select [(ngModel)]="form.categoriaId">
+          @for (c of categorias; track c.id) {
+            <option [value]="c.id">{{ c.nombre }}</option>
+          }
+        </select>
+      </label>
+      <label>Dificultad
+        <select [(ngModel)]="form.dificultad">
+          <option value="FACIL">Fácil (1-3)</option>
+          <option value="INTERMEDIA">Intermedia (4-6)</option>
+          <option value="DIFICIL">Difícil (7-9)</option>
+          <option value="MUY_DIFICIL">Muy difícil (10)</option>
+        </select>
+      </label>
+      <label class="full">Enunciado
+        <textarea [(ngModel)]="form.enunciado" rows="2"></textarea>
+      </label>
+      <label>Respuesta correcta
+        <input [(ngModel)]="form.respuestaCorrecta" />
+      </label>
+      <label>Distractor cercano 1
+        <input [(ngModel)]="form.distractorCercano1" />
+      </label>
+      <label>Distractor cercano 2
+        <input [(ngModel)]="form.distractorCercano2" />
+      </label>
+      <label>Distractor obvio
+        <input [(ngModel)]="form.distractorObvio" />
+      </label>
+      <label class="full">Pista host (opcional)
+        <input [(ngModel)]="form.pistaHost" />
+      </label>
+    </div>
+    <button type="button" (click)="guardar()">Guardar pregunta</button>
+    @if (mensaje) { <p class="msg">{{ mensaje }}</p> }
+  </section>
+
+  <section class="card">
+    <h2>Preguntas ({{ preguntas.length }})</h2>
+    <div class="lista">
+      @for (p of preguntas; track p.id) {
+        <article class="pregunta-item">
+          <span class="tag" [style.background]="p.categoria.colorHex">{{ p.categoria.nombre }}</span>
+          <span class="dif">{{ p.dificultad }}</span>
+          <p>{{ p.enunciado }}</p>
+          <button type="button" class="del" (click)="eliminar(p.id!)">Eliminar</button>
+        </article>
+      }
+    </div>
+  </section>
+</div>

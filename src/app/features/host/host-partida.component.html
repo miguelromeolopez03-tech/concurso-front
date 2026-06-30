@@ -1,0 +1,89 @@
+@if (partida) {
+<div class="host-partida">
+  <header>
+    <a routerLink="/host">← Volver</a>
+    <h1>Partida: {{ partida.concursante.nombre }}</h1>
+    <span class="badge" [class.online]="concursanteOnline">
+      {{ concursanteOnline ? 'Concursante conectado' : 'Esperando conexión…' }}
+    </span>
+  </header>
+
+  <section class="card link-box">
+    <label>Link para el concursante (otro dispositivo)</label>
+    <div class="link-row">
+      <input readonly [value]="partida.linkConcursante" />
+      <button type="button" (click)="copiarLink()">{{ linkCopiado ? '¡Copiado!' : 'Copiar' }}</button>
+    </div>
+  </section>
+
+  @if (!partidaIniciada) {
+    <button class="btn-start" type="button" (click)="iniciar()">Iniciar partida</button>
+  }
+
+  @if (pregunta) {
+    <section class="card pregunta-box">
+      <div class="meta">Nivel {{ pregunta.nivel }} · {{ pregunta.dificultad }}</div>
+      <h2>{{ pregunta.enunciado }}</h2>
+      <div class="opciones-host">
+        @for (op of opciones; track op.id) {
+          <button type="button"
+            class="op-btn"
+            [class.marcada]="opcionMarcada === op.id"
+            (click)="marcar(op.id)">
+            <strong>{{ op.id }}</strong> {{ op.texto }}
+          </button>
+        }
+      </div>
+      <div class="acciones-respuesta">
+        <button type="button" class="btn-resolve" (click)="resolver()" [disabled]="!opcionMarcada">Resolver</button>
+        @if (ultimoResultado?.acierto) {
+          <button type="button" class="btn-next" (click)="siguiente()">Siguiente pregunta</button>
+        }
+      </div>
+      @if (ultimoResultado) {
+        <p class="resultado" [class.ok]="ultimoResultado.acierto" [class.ko]="!ultimoResultado.acierto">
+          {{ ultimoResultado.acierto ? '✓ Acierto' : '✗ Fallo' }} en nivel {{ ultimoResultado.nivel }}
+        </p>
+      }
+    </section>
+  }
+
+  <section class="card">
+    <h3>Control</h3>
+    <button type="button" (click)="pausar()">{{ enPausa ? 'Reanudar' : 'Pausar' }} partida</button>
+  </section>
+
+  <section class="card">
+    <h3>Sustituir pregunta</h3>
+    <select [(ngModel)]="categoriaSustitucion">
+      <option [ngValue]="null">Mix aleatorio</option>
+      @for (cat of categorias; track cat.id) {
+        <option [ngValue]="cat.id">{{ cat.nombre }}</option>
+      }
+    </select>
+    <button type="button" (click)="sustituir()">Cambiar pregunta</button>
+  </section>
+
+  <section class="card comodines">
+    <h3>Comodines habilitados</h3>
+    <div class="toggles">
+      <label><input type="checkbox" [(ngModel)]="comodines.fifty50" /> 50/50</label>
+      <label><input type="checkbox" [(ngModel)]="comodines.ruleta" /> Ruleta</label>
+      <label><input type="checkbox" [(ngModel)]="comodines.pista" /> Pista</label>
+      <label><input type="checkbox" [(ngModel)]="comodines.llamada" /> Llamada</label>
+    </div>
+    <button type="button" (click)="aplicarComodines()">Aplicar configuración</button>
+    <div class="uso-comodines">
+      <button type="button" (click)="usar50()">50/50</button>
+      <button type="button" (click)="usarRuleta()">Ruleta</button>
+      <div class="pista-row">
+        <input [(ngModel)]="textoPista" placeholder="Escribe la pista…" />
+        <button type="button" (click)="usarPista()">Mostrar pista</button>
+        <button type="button" (click)="cerrarPista()">Cerrar pista</button>
+      </div>
+      <button type="button" (click)="iniciarLlamada()">Iniciar llamada</button>
+      <button type="button" (click)="finalizarLlamada()">Finalizar llamada</button>
+    </div>
+  </section>
+</div>
+}

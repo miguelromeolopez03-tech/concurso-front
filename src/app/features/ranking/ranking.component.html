@@ -1,0 +1,30 @@
+<div class="ranking-page">
+  <a routerLink="/host">← Panel host</a>
+  <h1>Ranking</h1>
+  <p class="sub">Mejor partida por concursante. Empate → menor tiempo.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Concursante</th>
+        <th>Aciertos</th>
+        <th>Tiempo</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of ranking; track r.partidaId) {
+        <tr>
+          <td>{{ r.posicion }}</td>
+          <td>{{ r.nombre }}</td>
+          <td>{{ r.aciertos }}</td>
+          <td>{{ formatTiempo(r.tiempoActivoMs) }}</td>
+          <td>@if (r.victoria) { <span class="crown">👑</span> }</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">Sin partidas finalizadas aún.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

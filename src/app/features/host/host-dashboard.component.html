@@ -1,0 +1,39 @@
+<div class="host-dash">
+  <h1>Panel del presentador</h1>
+  <p class="sub">Selecciona o crea un concursante y empieza una nueva partida.</p>
+
+  <section class="card">
+    <h2>Nuevo concursante</h2>
+    <div class="form-row">
+      <input [(ngModel)]="nuevoNombre" placeholder="Nombre" />
+      <input [(ngModel)]="nuevoAlias" placeholder="Alias (opcional)" />
+      <button type="button" (click)="crearConcursante()">Añadir</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Concursantes</h2>
+    <div class="lista">
+      @for (c of concursantes; track c.id) {
+        <label class="concursante-item">
+          <input type="radio" name="conc" [value]="c.id" [(ngModel)]="selectedId" />
+          <span>{{ c.nombre }} @if (c.alias) { ({{ c.alias }}) }</span>
+        </label>
+      } @empty {
+        <p class="empty">No hay concursantes. Crea uno arriba.</p>
+      }
+    </div>
+    <button class="btn-primary" type="button" [disabled]="!selectedId || loading" (click)="iniciarPartida()">
+      {{ loading ? 'Creando…' : 'Crear partida' }}
+    </button>
+  </section>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <nav class="links">
+    <a routerLink="/admin/preguntas">Gestionar preguntas</a>
+    <a routerLink="/ranking">Ver ranking</a>
+  </nav>
+</div>

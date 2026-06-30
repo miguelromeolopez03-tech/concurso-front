@@ -1,0 +1,82 @@
+<div class="play-screen" [class.pausa]="enPausa" [class.resolviendo]="resolviendo">
+  <header class="play-header">
+    <div class="timer">{{ formatTiempo(tiempoMs) }}</div>
+    <div class="comodines-bar">
+      @for (c of ['fifty50', 'ruleta', 'pista', 'llamada']; track c) {
+        <div class="comodin-chip" [class.usado]="!comodinActivo(c)">
+          {{ labelComodin(c) }}
+        </div>
+      }
+    </div>
+  </header>
+
+  @if (enPausa) {
+    <div class="pausa-banner">Partida en pausa</div>
+  }
+
+  <main class="play-main">
+    @if (pregunta) {
+      <p class="nivel">Pregunta {{ pregunta.nivel }}</p>
+      <h1 class="enunciado">{{ pregunta.enunciado }}</h1>
+      <div class="opciones">
+        @for (op of opciones; track op.id) {
+          @if (opcionVisible(op.id)) {
+            <div class="opcion" [ngClass]="claseOpcion(op.id)">
+              <span class="letra">{{ op.id }}</span>
+              <span class="texto">{{ op.texto }}</span>
+            </div>
+          }
+        }
+      </div>
+    } @else {
+      <div class="espera">
+        <p>Esperando al presentador…</p>
+        @if (conectado) {
+          <span class="dot-pulse"></span>
+        }
+      </div>
+    }
+  </main>
+
+  @if (overlayPista) {
+    <div class="overlay">
+      <div class="overlay-card pista">
+        <h2>Pista del presentador</h2>
+        <p>{{ overlayPista }}</p>
+      </div>
+    </div>
+  }
+
+  @if (overlayLlamada) {
+    <div class="overlay">
+      <div class="overlay-card llamada">
+        <div class="phone-icon">📞</div>
+        <h2>Llamada en curso</h2>
+        <p class="cronometro">{{ llamadaSegundos }}s</p>
+      </div>
+    </div>
+  }
+
+  @if (overlayRuleta) {
+    <div class="overlay">
+      <div class="overlay-card ruleta">
+        <h2>¡Ruleta!</h2>
+        <div class="wheel" [class.spinning]="ruletaGirando">
+          <div class="wheel-inner"></div>
+        </div>
+        @if (ruletaResultado && !ruletaGirando) {
+          <p class="ruleta-result">{{ ruletaLabel(ruletaResultado) }}</p>
+        }
+      </div>
+    </div>
+  }
+
+  @if (overlayVictoria) {
+    <div class="overlay victoria-overlay">
+      <div class="overlay-card victoria">
+        <h1>HAS GANADO</h1>
+        <p>¡Has completado las 10 preguntas!</p>
+      </div>
+    </div>
+  }
+</div>

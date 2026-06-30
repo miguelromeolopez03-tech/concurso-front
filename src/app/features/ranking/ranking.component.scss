@@ -1,0 +1,35 @@
+.ranking-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+
+  a { color: #6366f1; }
+}
+
+.sub {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-size: 0.85rem;
+    color: #475569;
+  }
+}
+
+.crown { font-size: 1.2rem; }
